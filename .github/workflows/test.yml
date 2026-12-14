@@ -1,0 +1,34 @@
+name: Python Automated Tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Run Automated Tests
+        run: |
+          set -e
+
+          python3 find_lowest_number.py test_data/test1_input.txt actual.txt
+          diff test_data/test1_expected.txt actual.txt
+
+          python3 find_lowest_number.py test_data/test2_input.txt actual.txt
+          diff test_data/test2_expected.txt actual.txt
+
+          python3 find_lowest_number.py test_data/test3_input.txt actual.txt
+          diff test_data/test3_expected.txt actual.txt
+
+          echo "All tests passed!"
